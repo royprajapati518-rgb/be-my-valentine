@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #ffb6c1, #ffe4e1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Main Box */
+    .box {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 10;
+      width: 320px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #ff3366;
+    }
+
+    p {
+      font-size: 16px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.2s;
+    }
+
+    #yes {
+      background: #ff3366;
+      color: white;
+    }
+
+    #yes:hover {
+      transform: scale(1.05);
+    }
+
+    #no {
+      background: #333;
+      color: white;
+      position: absolute;
+    }
+
+    /* Floating Hearts */
+    .heart {
+      position: absolute;
+      color: red;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-800px) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    /* Photo Frames */
+    .photo {
+      position: absolute;
+      width: 110px;
+      height: 140px;
+      border-radius: 18px;
+      border: 4px solid white;
+      box-shadow: 0px 10px 20px rgba(0,0,0,0.25);
+      object-fit: cover;
+      z-index: 2;
+    }
+
+    .photo1 { top: 30px; left: 30px; transform: rotate(-10deg); }
+    .photo2 { top: 30px; right: 30px; transform: rotate(10deg); }
+    .photo3 { bottom: 30px; left: 40px; transform: rotate(8deg); }
+    .photo4 { bottom: 30px; right: 40px; transform: rotate(-8deg); }
+
+    /* Final Screen */
+    .final {
+      text-align: center;
+      color: white;
+      font-size: 30px;
+      font-weight: bold;
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(to bottom, #ff4d6d, #ffb6c1);
+      z-index: 999;
+      display: none;
+    }
+
+    .final p {
+      font-size: 22px;
+      font-weight: normal;
+      margin-top: 10px;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Her Photos (Replace these image names) -->
+  <img src="her1.jpg" class="photo photo1">
+  <img src="her2.jpg" class="photo photo2">
+  <img src="her3.jpg" class="photo photo3">
+  <img src="her4.jpg" class="photo photo4">
+
+  <!-- Main Box -->
+  <div class="box">
+    <h1>Will you be my Valentine? 💖</h1>
+    <p>I promise to make you smile everyday 🥺🌹</p>
+
+    <button id="yes">Yes 😍</button>
+    <button id="no">No 😢</button>
+  </div>
+
+  <!-- Final Screen -->
+  <div class="final" id="finalScreen">
+    <h1>YAYYYY 😭💖</h1>
+    <p>Now you are officially my Valentine 😘🌹</p>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="romantic.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const box = document.querySelector(".box");
+    const yesBtn = document.getElementById("yes");
+    const finalScreen = document.getElementById("finalScreen");
+    const bgMusic = document.getElementById("bgMusic");
+
+    // Initial position for NO button
+    noBtn.style.left = "200px";
+    noBtn.style.top = "150px";
+
+    // No button running away
+    noBtn.addEventListener("mouseover", () => {
+      const boxRect = box.getBoundingClientRect();
+      const maxX = boxRect.width - noBtn.offsetWidth;
+      const maxY = boxRect.height - noBtn.offsetHeight;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    });
+
+    // Heart animation generator
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 20 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+
+    // Yes button click
+    yesBtn.addEventListener("click", () => {
+      finalScreen.style.display = "flex";
+      bgMusic.play();
+    });
+
+    // Click anywhere to start music (because browser blocks autoplay)
+    document.body.addEventListener("click", () => {
+      bgMusic.play().catch(() => {});
+    }, { once: true });
+
+  </script>
+
+</body>
+</html><div class="neon-name">Krishnaa 💖</div>
